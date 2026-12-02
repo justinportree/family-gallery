@@ -1,0 +1,22 @@
+{
+  "name": "gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private gallery for children's art",
+  "main": "src/server.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node scripts/test-intro.js && node scripts/test-magnets.js && node scripts/test-session-store.js && node scripts/test-setup.js && node scripts/test-branding.js && node scripts/test-preferences.js && node scripts/test-access.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.9.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jose": "^6.2.15"
+  }
+}

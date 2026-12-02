@@ -1,0 +1,70 @@
+.museum-intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; overflow: hidden; isolation: isolate; }
+.museum-intro-copy { position: relative; text-align: center; padding: 24px; }
+.museum-wordmark { display: flex; align-items: baseline; justify-content: center; gap: .12em; font: 800 clamp(72px, 13vw, 96px)/1.05 "Hanken Grotesk", "Segoe UI", sans-serif; letter-spacing: -.04em; transform-origin: center; }
+.museum-the { font-size: .3em; font-weight: 400; letter-spacing: -.01em; }
+.museum-word { position: relative; display: inline-block; white-space: pre; }
+.museum-word-source { visibility: hidden; }
+.museum-letter { position: absolute; top: 0; }
+.museum-tagline { margin: 20px 0 0; font: 400 clamp(17px, 2vw, 21px)/1.4 var(--font-body); letter-spacing: .01em; color: var(--intro-secondary, currentColor); text-shadow: var(--intro-tagline-shadow, none); }
+.museum-intro.is-playing .museum-wordmark, .museum-intro.is-playing .museum-tagline { will-change: opacity, transform; }
+.museum-intro.is-playing .museum-letter, .museum-intro.is-playing .museum-the { will-change: opacity, transform; }
+.museum-intro.is-playing .museum-intro-surface { will-change: opacity; }
+#introLabOpen { position: fixed; right: 12px; top: max(10px, env(safe-area-inset-top)); z-index: 65; background: var(--bg); box-shadow: var(--shadow); }
+.intro-lab { position: fixed; inset: 0 0 0 auto; z-index: 65; width: 360px; max-width: 100%; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border-left: 1px solid var(--line); box-shadow: -4px 0 20px rgba(10,25,30,.12); }
+.intro-lab header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px 8px; }
+.intro-lab h2 { margin: 0; font: 700 23px/1.2 var(--font-body); letter-spacing: -.02em; }
+.intro-lab .lab-transport { padding: 0 20px 16px; border-bottom: 1px solid var(--line); }
+.lab-actions { display: flex; align-items: center; gap: 8px; }
+.lab-actions .btn { flex: 1; justify-content: center; padding-inline: 8px; }
+.lab-timeline { display: grid; gap: 2px; margin-top: 12px; font-size: 13px; }
+.lab-timeline > span { display: flex; justify-content: space-between; gap: 12px; }
+.intro-lab input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); }
+.lab-state { display: flex; justify-content: space-between; gap: 8px; margin: 0; color: var(--muted); font-size: 12px; }
+.lab-phases { list-style: none; margin: 0 0 20px; padding: 0; font-size: 12px; }
+.lab-phases li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; margin: 0 0 8px; }
+.lab-phase-track { position: relative; height: 6px; margin: 5px 0; background: var(--line); }
+.lab-phase-bar { position: absolute; height: 100%; min-width: 1px; background: var(--ink); }
+.lab-phases small { grid-column: 2; color: var(--muted); font-variant-numeric: tabular-nums; }
+.intro-lab summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-size: 14px; font-weight: 700; }
+.lab-scroll { min-height: 0; padding: 16px 20px 28px; overflow: auto; overscroll-behavior: contain; }
+.lab-help { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.intro-lab fieldset { min-width: 0; margin: 0 0 22px; padding: 0; border: 0; }
+.intro-lab legend { margin-bottom: 10px; padding: 0; font-size: 16px; font-weight: 700; }
+.lab-field { display: grid; grid-template-columns: minmax(0, 1fr) 98px; align-items: center; gap: 12px; margin-bottom: 7px; font-size: 14px; }
+.lab-field output { padding: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lab-field input, .intro-lab select { min-width: 0; width: 100%; min-height: 44px; padding: 8px; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; }
+.lab-field input:invalid { border-color: #b4412a; }
+.lab-easing { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.lab-easing label { display: grid; gap: 4px; font-size: 12px; }
+.lab-easing input { min-width: 0; width: 100%; min-height: 44px; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.lab-motion { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 0; font-size: 14px; }
+.lab-motion input { width: 22px; height: 22px; margin: 11px 0; accent-color: var(--accent); }
+.lab-error { margin: 0 0 12px; padding: 10px; background: var(--bg); border: 1px solid #b4412a; border-radius: 8px; font-size: 14px; }
+.intro-lab textarea { display: block; width: 100%; min-height: 240px; padding: 12px; resize: vertical; font: 12px/1.5 ui-monospace, Consolas, monospace; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; }
+.lab-code-label { display: block; margin-bottom: 8px; font-weight: 700; }
+.lab-copy { width: 100%; justify-content: center; margin-top: 8px; }
+.lab-copy-status { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.lab-reset { width: 100%; justify-content: center; margin-top: 18px; }
+body.intro-lab-open .museum-intro, body.intro-lab-open .startup-surface { right: 360px; }
+body.intro-lab-open .load-state { left: calc((100% - 360px) / 2); }
+@media (max-width: 800px) {
+  .intro-lab { inset: auto 0 0; width: 100%; height: 52dvh; border: 0; border-top: 1px solid var(--line); box-shadow: 0 -4px 20px rgba(10,25,30,.12); }
+  .intro-lab header { padding: 10px 16px 4px; }
+  .intro-lab .lab-transport { padding: 0 16px 8px; }
+  .lab-timeline { margin-top: 4px; }
+  .lab-scroll { padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+  body.intro-lab-open .museum-intro, body.intro-lab-open .startup-surface { right: 0; bottom: 52dvh; }
+  body.intro-lab-open .load-state { left: 50%; top: 24dvh; }
+  body.intro-lab-open .load-state.is-loading { top: auto; bottom: calc(52dvh + 24px); }
+}
+@media (max-width: 800px) and (max-height: 560px) {
+  .museum-intro-copy { padding: 12px; }
+  .intro-lab { display: block; overflow: auto; overscroll-behavior: contain; }
+  .intro-lab header { position: sticky; top: 0; z-index: 1; background: var(--bg); }
+  .lab-scroll { overflow: visible; }
+}
+@media (forced-colors: active) {
+  .museum-intro-surface, .startup-surface { background: Canvas; }
+  .museum-intro-copy { color: CanvasText; }
+  .intro-lab, #introLabOpen { border: 1px solid CanvasText; }
+}
